@@ -99,28 +99,28 @@
       "routes": [
         {
           "pattern": ":?query:",
-          "name": "NotificationsServiceList",
-          "target": "NotificationsServiceList"
+          "name": "EquipmentServiceList",
+          "target": "EquipmentServiceList"
         },
         {
-          "pattern": "NotificationsService({key}):?query:",
-          "name": "NotificationsServiceObjectPage",
-          "target": "NotificationsServiceObjectPage"
+          "pattern": "EquipmentService({key}):?query:",
+          "name": "EquipmentServiceObjectPage",
+          "target": "EquipmentServiceObjectPage"
         }
       ],
       "targets": {
-        "NotificationsServiceList": {
+        "EquipmentServiceList": {
           "type": "Component",
-          "id": "NotificationsServiceList",
+          "id": "EquipmentServiceList",
           "name": "sap.fe.templates.ListReport",
           "options": {
             "settings": {
-              "contextPath": "/NotificationsService",
+              "contextPath": "/EquipmentService",
               "variantManagement": "Page",
               "navigation": {
-                "NotificationsService": {
+                "EquipmentService": {
                   "detail": {
-                    "route": "NotificationsServiceObjectPage"
+                    "route": "EquipmentServiceObjectPage"
                   }
                 }
               },
@@ -134,14 +134,14 @@
             }
           }
         },
-        "NotificationsServiceObjectPage": {
+        "EquipmentServiceObjectPage": {
           "type": "Component",
-          "id": "NotificationsServiceObjectPage",
+          "id": "EquipmentServiceObjectPage",
           "name": "sap.fe.templates.ObjectPage",
           "options": {
             "settings": {
               "editableHeaderContent": false,
-              "contextPath": "/NotificationsService"
+              "contextPath": "/EquipmentService"
             }
           }
         }

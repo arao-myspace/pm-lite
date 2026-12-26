@@ -21,9 +21,11 @@ annotate service.NotificationsService with {
     }
 };
 annotate service.EquipmentService with {
-    location @Common.Text: location.name
+    location 
+        @Common.Text: location.name
         @Common.TextArrangement: #TextOnly
-        @Common.ValueList: {
+        @Common.SemanticObject: 'Location' //potrzebne zeby zmapować link do Location
+        @Common.ValueList: { //potrzebne zeby value help działał , np potdczas tworzenia rekorduś
             $Type: 'Common.ValueListType',
             CollectionPath: 'LocationService',
             Parameters: [
@@ -43,3 +45,25 @@ annotate service.EquipmentService with {
             ],
         }
 };
+
+annotate service.LocationService with @(
+    UI: {
+        HeaderInfo: {
+            TypeName: 'Location',
+            TypeNamePlural: 'Locations',
+            Title: { Value: name }
+        },
+        FieldGroup #MojFormularzQuickViewAddress: {
+            Data: [
+                { Value: address, Label: 'Address' },
+                { Value: city, Label: 'City' },
+                { Value: country, Label: 'Country' }
+            ]
+        },
+        QuickViewFacets: [{
+            $Type: 'UI.ReferenceFacet',
+            Label: 'Address',
+            Target: '@UI.FieldGroup#MojFormularzQuickViewAddress'
+        }]
+    }
+);

@@ -11,9 +11,9 @@ annotate MaintenanceService.EquipmentService with @(
         LineItem           : [
             {Value: ID},
             {Value: name},
-            {Value: location.name, Label: 'Location Name'},
+            {Value: location_ID}
         ],
-        SelectionFields    : ['name'],
+        SelectionFields    : ['name', 'location_ID'],
         HeaderInfo         : {
             TypeName      : 'Equipment',
             TypeNamePlural: 'Equipment',
